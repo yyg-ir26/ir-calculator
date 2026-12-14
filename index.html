@@ -615,6 +615,7 @@
                 <option value="pmn">Ascitic PMN / SBP</option>
                 <option value="saag">SAAG</option>
                 <option value="lights">Light's Criteria &amp; SEAG</option>
+                <option value="fluid_ref">Fluid Analysis – Quick Reference</option>
             </optgroup>
             <optgroup label="Hemostasis &amp; Anticoagulation">
                 <option value="bleed">Bleeding Risk Labs (SIR 2019)</option>
@@ -811,7 +812,254 @@
                 </div>
             </div>
         </div>
+        
+        <!-- FLUID ANALYSIS QUICK REFERENCE -->
+        <div id="fluid_ref" class="tab-content">
+            <div class="card">
+                <h2>Fluid Analysis – Quick Reference</h2>
+                <div class="card-subtitle">
+                    Common laboratory studies for thoracentesis and paracentesis,
+                    their purposes, and additional tests based on clinical suspicion.
+                </div>
 
+                <!-- THORACENTESIS -->
+                <h3>Thoracentesis – Pleural Fluid</h3>
+                <div class="section-label">Common diagnostic panel (7 tests)</div>
+
+                <div class="tbl-wrap">
+                    <table class="ref">
+                        <thead>
+                            <tr>
+                                <th>Test</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cell count + differential</td>
+                                <td>Evaluates WBC count and predominant cell type. Neutrophil predominance may suggest acute infection; lymphocyte predominance may occur with malignancy, TB, and chronic effusions.</td>
+                            </tr>
+                            <tr>
+                                <td>Gram stain + culture</td>
+                                <td>Identifies bacterial organisms and helps guide antimicrobial treatment.</td>
+                            </tr>
+                            <tr>
+                                <td>Protein</td>
+                                <td>Used with serum protein to calculate Light's criteria.</td>
+                            </tr>
+                            <tr>
+                                <td>LDH</td>
+                                <td>Used with serum LDH to calculate Light's criteria; also reflects inflammation and tissue injury.</td>
+                            </tr>
+                            <tr>
+                                <td>Glucose</td>
+                                <td>May be decreased with pleural infection, malignancy, and rheumatoid pleuritis.</td>
+                            </tr>
+                            <tr>
+                                <td>pH</td>
+                                <td>Helps assess suspected pleural infection. pH ≤7.2 in an appropriate clinical setting suggests complicated parapneumonic effusion.</td>
+                            </tr>
+                            <tr>
+                                <td>Cytology</td>
+                                <td>Evaluates for malignant cells, particularly when malignancy is suspected or the effusion is unexplained.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="section-label">Paired serum studies</div>
+                <ul class="tight">
+                    <li><strong>Serum protein + LDH:</strong> Required for Light's criteria.</li>
+                    <li><strong>Serum albumin:</strong> Obtain with pleural albumin when calculating SEAG.</li>
+                </ul>
+
+                <div class="section-label">Additional tests when indicated</div>
+                <div class="tbl-wrap">
+                    <table class="ref">
+                        <thead>
+                            <tr>
+                                <th>Test</th>
+                                <th>When to consider</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Albumin</td>
+                                <td>Suspected HF-related pseudoexudate; calculate serum–pleural albumin gradient (SEAG).</td>
+                            </tr>
+                            <tr>
+                                <td>Flow cytometry</td>
+                                <td>Known or suspected lymphoma or other hematologic malignancy.</td>
+                            </tr>
+                            <tr>
+                                <td>Triglycerides</td>
+                                <td>Suspected chylothorax, including after thoracic surgery or with lymphoma.</td>
+                            </tr>
+                            <tr>
+                                <td>AFB studies / ADA</td>
+                                <td>Suspected tuberculous pleuritis.</td>
+                            </tr>
+                            <tr>
+                                <td>Hematocrit</td>
+                                <td>Suspected hemothorax.</td>
+                            </tr>
+                            <tr>
+                                <td>Amylase</td>
+                                <td>Suspected pancreatic or esophageal source.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="footnote">
+                    <strong>Collection notes:</strong> Pleural pH should be collected in an appropriate blood-gas syringe, avoiding air exposure and contamination with local anesthetic, and analyzed promptly. For suspected infection, follow local instructions for sterile-container and aerobic/anaerobic blood-culture bottle collection. For suspected lymphoma, coordinate specimen handling with pathology for flow cytometry.
+                </div>
+
+                <hr style="margin: 22px 0; border: 0; border-top: 1px solid var(--border);">
+
+                <!-- PARACENTESIS -->
+                <h3>Paracentesis – Ascitic Fluid</h3>
+                <div class="section-label">Common diagnostic panel (local panel: 7 tests)</div>
+
+                <div class="tbl-wrap">
+                    <table class="ref">
+                        <thead>
+                            <tr>
+                                <th>Test</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Cell count + differential</td>
+                                <td>Determines WBC count and PMN count; essential for evaluating spontaneous bacterial peritonitis (SBP).</td>
+                            </tr>
+                            <tr>
+                                <td>Gram stain + culture</td>
+                                <td>Evaluates for bacterial infection and identifies organisms. Bedside inoculation into blood-culture bottles improves culture yield.</td>
+                            </tr>
+                            <tr>
+                                <td>Albumin</td>
+                                <td>Used with serum albumin to calculate the serum–ascites albumin gradient (SAAG).</td>
+                            </tr>
+                            <tr>
+                                <td>Protein</td>
+                                <td>Helps characterize the cause of ascites. Low ascitic protein in cirrhosis is associated with increased SBP risk.</td>
+                            </tr>
+                            <tr>
+                                <td>Glucose</td>
+                                <td>May be decreased in secondary bacterial peritonitis and other inflammatory processes.</td>
+                            </tr>
+                            <tr>
+                                <td>LDH</td>
+                                <td>May be elevated in secondary bacterial peritonitis; interpreted with other fluid findings.</td>
+                            </tr>
+                            <tr>
+                                <td>Cytology</td>
+                                <td>Evaluates for malignant cells when malignancy is suspected.</td>
+                            </tr>
+                            <tr>
+                                <td>pH</td>
+                                <td>Included in the reported local panel; not routinely required in standard ascites evaluation. Confirm indication and local laboratory protocol.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="section-label">Additional tests when indicated</div>
+                <div class="tbl-wrap">
+                    <table class="ref">
+                        <thead>
+                            <tr>
+                                <th>Test</th>
+                                <th>When to consider</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Albumin</td>
+                                <td>Obtain with paired serum albumin to calculate SAAG; particularly important in new-onset ascites.</td>
+                            </tr>
+                            <tr>
+                                <td>Amylase</td>
+                                <td>Suspected pancreatic ascites or pancreatic duct leak.</td>
+                            </tr>
+                            <tr>
+                                <td>Triglycerides</td>
+                                <td>Suspected chylous ascites.</td>
+                            </tr>
+                            <tr>
+                                <td>AFB studies / ADA</td>
+                                <td>Suspected tuberculous peritonitis.</td>
+                            </tr>
+                            <tr>
+                                <td>Creatinine</td>
+                                <td>Suspected urinary leak or urinoma.</td>
+                            </tr>
+                            <tr>
+                                <td>Bilirubin</td>
+                                <td>Suspected biliary leak.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="footnote">
+                    <strong>Collection notes:</strong> For suspected SBP, send cell count with differential and culture. Bedside inoculation into aerobic and anaerobic blood-culture bottles is preferred. An ascitic PMN count ≥250 cells/mm³ supports SBP, even when culture is negative.
+                </div>
+
+                <hr style="margin: 22px 0; border: 0; border-top: 1px solid var(--border);">
+
+                <!-- KEY INTERPRETATION -->
+                <h3>Key Interpretation Points</h3>
+
+                <div class="section-label">Pleural fluid – Light's criteria</div>
+                <p style="margin: 6px 0;">
+                    An effusion is classified as exudative if <strong>ANY ONE</strong>
+                    of the following is met:
+                </p>
+                <ul class="tight">
+                    <li>Pleural / serum protein ratio &gt;0.5.</li>
+                    <li>Pleural / serum LDH ratio &gt;0.6.</li>
+                    <li>Pleural LDH &gt;2/3 the upper limit of normal serum LDH.</li>
+                </ul>
+
+                <div class="section-label">Pleural fluid – SEAG</div>
+                <p style="margin: 6px 0;">
+                    Serum albumin − pleural fluid albumin.
+                    A gradient <strong>&gt;1.2 g/dL</strong> favors a transudative
+                    process and may help identify a cardiac pseudoexudate when
+                    Light's criteria suggest an exudate. A lower gradient does
+                    not exclude a cardiac effusion.
+                </p>
+
+                <div class="section-label">Ascitic fluid – SAAG</div>
+                <p style="margin: 6px 0;">
+                    Serum albumin − ascitic fluid albumin.
+                    <strong>SAAG ≥1.1 g/dL</strong> suggests portal hypertension;
+                    &lt;1.1 g/dL suggests a non-portal hypertensive cause.
+                </p>
+
+                <div class="section-label">Ascitic fluid – SBP</div>
+                <p style="margin: 6px 0;">
+                    <strong>PMN ≥250 cells/mm³</strong> supports spontaneous
+                    bacterial peritonitis. Do not wait for culture results
+                    before recognizing this threshold.
+                </p>
+
+                <div class="footnote">
+                    <strong>Clinical reminder:</strong> These panels reflect
+                    the reported local practice and are educational references,
+                    not mandatory orders for every procedure. Select studies
+                    based on the indication, prior diagnostic evaluation,
+                    suspected etiology, and institutional protocols.
+                    Obtain paired serum measurements when required for
+                    interpretation. Serum and fluid albumin should be collected
+                    at approximately the same time when calculating SAAG or SEAG.
+                </div>
+            </div>
+        </div>
+        
         <!-- 4. CREATININE CLEARANCE -->
         <div id="crcl" class="tab-content">
             <div class="card">
