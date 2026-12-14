@@ -772,6 +772,34 @@
                 <div class="footnote">
                     Any ONE criterion met = exudate. Light's criteria can misclassify ~25% of transudates as exudates (especially after diuresis). If clinically a transudate, a serum–pleural albumin gradient &gt;1.2 g/dL favors transudate.
                 </div>
+                
+                <hr style="margin: 20px 0; border: 0; border-top: 1px solid var(--border);">
+
+                <h3>Serum–Pleural Albumin Gradient (SEAG)</h3>
+                <div class="card-subtitle">
+                    Adjunctive assessment for suspected cardiac pseudoexudates, particularly after diuresis
+                </div>
+
+                <div class="form-grid two-col">
+                    <div class="form-group">
+                        <label for="lights_serum_alb">Serum Albumin (g/dL):</label>
+                        <input type="text" inputmode="decimal" autocomplete="off"
+                               class="num" id="lights_serum_alb" placeholder="e.g. 3.0">
+                    </div>
+                    <div class="form-group">
+                        <label for="lights_pleural_alb">Pleural Fluid Albumin (g/dL):</label>
+                        <input type="text" inputmode="decimal" autocomplete="off"
+                               class="num" id="lights_pleural_alb" placeholder="e.g. 1.5">
+                    </div>
+                </div>
+
+                <div id="lights_seag_res" class="result-box" aria-live="polite">
+                    Enter serum and pleural fluid albumin to calculate the gradient.
+                </div>
+
+                <div class="footnote">
+                    A gradient &gt;1.2 g/dL favors a transudative effusion. This can help identify a cardiac pseudoexudate when Light's criteria suggest an exudate after diuresis. Interpret with clinical context; SEAG is an adjunct and does not replace Light's criteria. Serum and pleural albumin should be obtained at approximately the same time.
+                </div>
             </div>
         </div>
 
@@ -2371,6 +2399,7 @@
             pmn_wbc: calcPMN, pmn_percent: calcPMN, pmn_rbc: calcPMN,
             saag_serum: calcSAAG, saag_ascites: calcSAAG, saag_prot: calcSAAG,
             lp_p: calcLights, ls_p: calcLights, lp_ldh: calcLights, ls_ldh: calcLights, ls_ldh_uln: calcLights,
+            lights_serum_alb: calcSEAG, lights_pleural_alb: calcSEAG,
             cg_age: calcCrCl, cg_wt: calcCrCl, cg_ht: calcCrCl, cg_scr: calcCrCl,
             tr_size: calcTIRADS
         };
@@ -2542,6 +2571,33 @@
                     ${line('Pleural/Serum Protein &gt; 0.5', ratioP, ratioP !== null ? ratioP.toFixed(2) + ' (' + (c1 ? 'Met' : 'Unmet') + ')' : '')}<br>
                     ${line('Pleural/Serum LDH &gt; 0.6', ratioLDH, ratioLDH !== null ? ratioLDH.toFixed(2) + ' (' + (c2 ? 'Met' : 'Unmet') + ')' : '')}<br>
                     ${line('Pleural LDH &gt; 2/3 of Serum LDH ULN', limitLDH, limitLDH !== null ? (limitLDH * 100).toFixed(0) + '% of ULN; threshold 67% (' + (c3 ? 'Met' : 'Unmet') + ')' : '')}
+                </div>
+            `);
+        }
+
+
+        // ---------- 3B. SERUM–PLEURAL ALBUMIN GRADIENT ----------
+        function calcSEAG() {
+            const serum = val('lights_serum_alb');
+            const pleural = val('lights_pleural_alb');
+
+            if (isNaN(serum) || isNaN(pleural) || serum <= 0 || pleural <= 0) {
+                show('lights_seag_res', '',
+                    'Enter valid serum and pleural fluid albumin values.');
+                return;
+            }
+
+            const gradient = serum - pleural;
+            const favorsTransudate = gradient > 1.2;
+
+            show('lights_seag_res', favorsTransudate ? 'pos' : 'warn', `
+                <div class="result-title">
+                    SEAG: ${gradient.toFixed(2)} g/dL
+                </div>
+                <div class="result-detail">
+                    ${favorsTransudate
+                        ? '<strong>Gradient &gt;1.2 g/dL:</strong> Favors a transudative effusion. In a patient with heart failure, this may support a cardiac pseudoexudate when Light criteria classify the fluid as exudative.'
+                        : '<strong>Gradient ≤1.2 g/dL:</strong> Does not favor a transudative effusion by this gradient alone.'}
                 </div>
             `);
         }
