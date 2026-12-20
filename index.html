@@ -609,10 +609,10 @@
 
     <div class="tool-nav">
         <span class="tool-nav-label" id="tool_label">Select a tool</span>
-        <button type="button" id="tool_btn" class="tool-btn" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="tool_label tool_btn_text"><span id="tool_btn_text">Ascitic PMN / SBP</span><span class="chev" aria-hidden="true">&#9662;</span></button>
+        <button type="button" id="tool_btn" class="tool-btn" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="tool_label tool_btn_text"><span id="tool_btn_text">PMN &amp; SBP/SBE</span><span class="chev" aria-hidden="true">&#9662;</span></button>
         <select id="tool_select" class="visually-hidden" tabindex="-1" aria-hidden="true">
             <optgroup label="Ascites &amp; Pleural">
-                <option value="pmn">Ascitic PMN / SBP</option>
+                <option value="pmn">PMN &amp; SBP/SBE</option>
                 <option value="saag">SAAG</option>
                 <option value="lights">Light's Criteria &amp; SEAG</option>
                 <option value="fluid_ref">Fluid Analysis – Quick Reference</option>
@@ -670,43 +670,90 @@
 
     <div class="container">
 
-        <!-- 1. PMN / SBP CALCULATOR -->
-        <div id="pmn" class="tab-content active">
-            <div class="card">
-                <h2>Ascitic PMN &amp; SBP Calculator</h2>
-                <div class="card-subtitle">Diagnose Spontaneous Bacterial Peritonitis (SBP) with Runyon Bloody Tap Correction</div>
+	<!-- 1. PMN / SBP / SBE CALCULATOR -->
+	<div id="pmn" class="tab-content active">
+		<div class="card">
+			<h2>PMN &amp; SBP/SBE Calculator</h2>
+			<div class="card-subtitle">
+				Calculate absolute PMN count and interpret ascitic or pleural fluid results.
+			</div>
 
-                <div class="form-grid two-col">
-                    <div class="form-group">
-                        <label for="pmn_wbc">Total Ascitic WBC (cells/mm³):</label>
-                        <input type="text" inputmode="decimal" autocomplete="off" class="num" id="pmn_wbc" placeholder="e.g. 500">
-                    </div>
-                    <div class="form-group">
-                        <label for="pmn_percent">Neutrophils / PMN (%):</label>
-                        <input type="text" inputmode="decimal" autocomplete="off" class="num" id="pmn_percent" placeholder="e.g. 60">
-                    </div>
-                </div>
+			<div class="form-group">
+				<label for="pmn_fluid_type">Fluid type:</label>
+				<select id="pmn_fluid_type">
+					<option value="ascitic">Ascites – SBP</option>
+					<option value="pleural">Pleural Effusion – SBE</option>
+				</select>
+			</div>
 
-                <label class="checkbox-container" for="pmn_bloody">
-                    <input type="checkbox" id="pmn_bloody">
-                    <span style="font-weight:600; font-size:0.9rem;">Hemorrhagic / Bloody Tap Correction Required?</span>
-                </label>
+			<div class="section-label">Fluid Cell Count</div>
 
-                <div id="bloody_inputs" class="bloody-section">
-                    <div class="form-group">
-                        <label for="pmn_rbc">Ascitic RBC Count (cells/mm³):</label>
-                        <input type="text" inputmode="decimal" autocomplete="off" class="num" id="pmn_rbc" placeholder="e.g. 50000">
-                    </div>
-                    <p style="font-size:0.75rem; color:#92400e; margin-top:6px;">
-                        <em>Runyon Formula: Subtracts 1 PMN for every 250 RBCs in fluid.</em>
-                    </p>
-                </div>
+			<div class="form-grid two-col">
+				<div class="form-group">
+					<label for="pmn_wbc">Total Fluid WBC (cells/mm³):</label>
+					<input type="text" inputmode="decimal" autocomplete="off"
+						   class="num" id="pmn_wbc" placeholder="e.g. 500">
+				</div>
+				<div class="form-group">
+					<label for="pmn_percent">Neutrophils / PMN (%):</label>
+					<input type="text" inputmode="decimal" autocomplete="off"
+						   class="num" id="pmn_percent" placeholder="e.g. 60">
+				</div>
+			</div>
 
-                <div id="pmn_res" class="result-box" aria-live="polite">
-                    Enter WBC and Neutrophil % to compute PMN count.
-                </div>
-            </div>
-        </div>
+			<!-- ASCITES / SBP CONTROLS -->
+			<div id="pmn_ascites_section">
+				<div class="section-label">Ascites – SBP</div>
+
+				<label class="checkbox-container" for="pmn_bloody">
+					<input type="checkbox" id="pmn_bloody">
+					<span style="font-weight:600; font-size:0.9rem;">
+						Apply hemorrhagic / bloody tap correction
+					</span>
+				</label>
+
+				<div id="bloody_inputs" class="bloody-section" style="display:none;">
+					<div class="form-group">
+						<label for="pmn_rbc">Ascitic RBC Count (cells/mm³):</label>
+						<input type="text" inputmode="decimal" autocomplete="off"
+							   class="num" id="pmn_rbc" placeholder="e.g. 50000">
+					</div>
+					<p style="font-size:0.75rem; color:#92400e; margin-top:6px;">
+						<em>Runyon correction: subtract 1 PMN for every 250 RBCs in fluid.</em>
+					</p>
+				</div>
+			</div>
+
+			<!-- PLEURAL EFFUSION / SBE CONTROLS -->
+			<div id="pmn_pleural_section" style="display:none;">
+				<div class="section-label">Pleural Effusion – SBE</div>
+
+				<div class="form-group">
+					<label for="pmn_pleural_culture">Pleural Fluid Culture:</label>
+					<select id="pmn_pleural_culture">
+						<option value="pending" selected>Pending / Not Available</option>
+						<option value="positive">Positive</option>
+						<option value="negative">Negative</option>
+					</select>
+				</div>
+				<div class="field-hint">
+					Culture result determines the PMN threshold used for SBE interpretation.
+				</div>
+			</div>
+
+			<div id="pmn_res" class="result-box" aria-live="polite">
+				Enter total fluid WBC and neutrophil percentage to calculate PMN count.
+			</div>
+
+			<div class="footnote">
+				<strong>SBP:</strong> Ascitic PMN ≥250 cells/mm³.
+				<br>
+				<strong>SBE:</strong> Pleural PMN ≥250 cells/mm³ with positive culture,
+				or ≥500 cells/mm³ with negative culture. Requires absence of pneumonia
+				or another contiguous pulmonary infection.
+			</div>
+		</div>
+	</div>
 
         <!-- 2. SAAG CALCULATOR -->
         <div id="saag" class="tab-content">
@@ -911,89 +958,100 @@
                 <hr style="margin: 22px 0; border: 0; border-top: 1px solid var(--border);">
 
                 <!-- PARACENTESIS -->
-                <h3>Paracentesis – Ascitic Fluid</h3>
-                <div class="section-label">Common diagnostic panel (local panel: 7 tests)</div>
+				<h3>Paracentesis – Ascitic Fluid</h3>
 
-                <div class="tbl-wrap">
-                    <table class="ref">
-                        <thead>
-                            <tr>
-                                <th>Test</th>
-                                <th>Purpose</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Cell count + differential</td>
-                                <td>Determines WBC count and PMN count; essential for evaluating spontaneous bacterial peritonitis (SBP).</td>
-                            </tr>
-                            <tr>
-                                <td>Gram stain + culture</td>
-                                <td>Evaluates for bacterial infection and identifies organisms. Bedside inoculation into blood-culture bottles improves culture yield.</td>
-                            </tr>
-                            <tr>
-                                <td>Albumin</td>
-                                <td>Used with serum albumin to calculate the serum–ascites albumin gradient (SAAG); particularly important in new-onset ascites.</td>
-                            </tr>
-                            <tr>
-                                <td>Protein</td>
-                                <td>Helps characterize the cause of ascites. Low ascitic protein in cirrhosis is associated with increased SBP risk.</td>
-                            </tr>
-                            <tr>
-                                <td>Glucose</td>
-                                <td>May be decreased in secondary bacterial peritonitis and other inflammatory processes.</td>
-                            </tr>
-                            <tr>
-                                <td>LDH</td>
-                                <td>May be elevated in secondary bacterial peritonitis; interpreted with other fluid findings.</td>
-                            </tr>
-                            <tr>
-                                <td>Cytology</td>
-                                <td>Evaluates for malignant cells when malignancy is suspected.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+				<div class="section-label">Core diagnostic studies</div>
 
-                <div class="section-label">Additional tests when indicated</div>
-                <div class="tbl-wrap">
-                    <table class="ref">
-                        <thead>
-                            <tr>
-                                <th>Test</th>
-                                <th>When to consider</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Amylase</td>
-                                <td>Suspected pancreatic ascites or pancreatic duct leak.</td>
-                            </tr>
-                            <tr>
-                                <td>Triglycerides</td>
-                                <td>Suspected chylous ascites.</td>
-                            </tr>
-                            <tr>
-                                <td>AFB studies / ADA</td>
-                                <td>Suspected tuberculous peritonitis.</td>
-                            </tr>
-                            <tr>
-                                <td>Creatinine</td>
-                                <td>Suspected urinary leak or urinoma.</td>
-                            </tr>
-                            <tr>
-                                <td>Bilirubin</td>
-                                <td>Suspected biliary leak.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+				<div style="margin:8px 0 14px; padding:12px 14px;
+							background:#eff6ff; border-left:4px solid var(--primary);
+							border-radius:6px; font-size:0.95rem; line-height:1.5;">
+					<strong>New-onset ascites:</strong> Cell count with differential,
+					culture, albumin, and total protein are recommended for initial evaluation.
+					<br><br>
+					<strong>Recurrent ascites:</strong> Cell count with differential is
+					recommended with each therapeutic tap. Culture is recommended for
+					hospitalized patients and when SBP is suspected. Albumin and total
+					protein are used selectively rather than routinely repeated with every tap.
+				</div>
 
-                <div class="footnote">
-                    <strong>Collection notes:</strong> For suspected SBP, send cell count with differential and culture. Bedside inoculation into aerobic and anaerobic blood-culture bottles is preferred. An ascitic PMN count ≥250 cells/mm³ supports SBP, even when culture is negative.
-                </div>
+				<div class="tbl-wrap">
+					<table class="ref">
+						<thead>
+							<tr>
+								<th>Test</th>
+								<th>Purpose</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>Cell count + differential</td>
+								<td>Determines WBC and PMN count. PMN ≥250 cells/mm³ supports SBP. Recommended with therapeutic taps in recurrent ascites.</td>
+							</tr>
+							<tr>
+								<td>Culture</td>
+								<td>Identifies bacterial organisms. Obtain when SBP is suspected and in hospitalized patients with cirrhosis and ascites. Bedside inoculation into aerobic and anaerobic blood-culture bottles is preferred.</td>
+							</tr>
+							<tr>
+								<td>Albumin</td>
+								<td>Used with paired serum albumin to calculate SAAG; important in the initial evaluation of new-onset ascites. Not routinely repeated with every recurrent-ascites tap.</td>
+							</tr>
+							<tr>
+								<td>Total protein</td>
+								<td>Helps characterize ascites. Low ascitic protein may identify patients at increased risk for SBP and help determine whether primary SBP prophylaxis should be considered.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
 
-                <hr style="margin: 22px 0; border: 0; border-top: 1px solid var(--border);">
+				<div class="section-label">Additional tests when indicated</div>
+				<div class="tbl-wrap">
+					<table class="ref">
+						<thead>
+							<tr>
+								<th>Test</th>
+								<th>When to consider</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>Glucose + LDH</td>
+								<td>Suspected secondary bacterial peritonitis; interpret with ascitic protein, cell count, culture, and clinical findings.</td>
+							</tr>
+							<tr>
+								<td>Cytology</td>
+								<td>Suspected malignant ascites.</td>
+							</tr>
+							<tr>
+								<td>Amylase</td>
+								<td>Suspected pancreatic ascites or pancreatic duct leak.</td>
+							</tr>
+							<tr>
+								<td>Triglycerides</td>
+								<td>Suspected chylous ascites.</td>
+							</tr>
+							<tr>
+								<td>AFB studies / ADA</td>
+								<td>Suspected tuberculous peritonitis.</td>
+							</tr>
+							<tr>
+								<td>Creatinine</td>
+								<td>Suspected urinary leak or urinoma.</td>
+							</tr>
+							<tr>
+								<td>Bilirubin</td>
+								<td>Suspected biliary leak.</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				<div class="footnote">
+					<strong>Collection notes:</strong> When culture is indicated, bedside
+					inoculation into aerobic and anaerobic blood-culture bottles is preferred.
+					An ascitic PMN count ≥250 cells/mm³ supports SBP, even when culture is negative.
+				</div>
+
+				<hr style="margin: 22px 0; border: 0; border-top: 1px solid var(--border);">
 
                 <!-- KEY INTERPRETATION -->
                 <h3>Key Interpretation Points</h3>
@@ -1025,12 +1083,27 @@
                     &lt;1.1 g/dL suggests a non-portal hypertensive cause.
                 </p>
 
-                <div class="section-label">Ascitic fluid – SBP</div>
-                <p style="margin: 6px 0;">
-                    <strong>PMN ≥250 cells/mm³</strong> supports spontaneous
-                    bacterial peritonitis. Do not wait for culture results
-                    before recognizing this threshold.
-                </p>
+				<div class="section-label">Ascitic fluid – SBP</div>
+				<p style="margin: 6px 0;">
+					<strong>PMN ≥250 cells/mm³</strong> supports spontaneous
+					bacterial peritonitis, regardless of culture result.
+					Do not wait for culture results before recognizing this threshold.
+				</p>
+
+				<div class="section-label">Pleural fluid – SBE / SBPL</div>
+				<p style="margin: 6px 0;">
+					Spontaneous bacterial empyema (SBE), also called spontaneous
+					bacterial pleuritis (SBPL), is diagnosed when:
+				</p>
+				<ul class="tight">
+					<li>Pleural PMN ≥250 cells/mm³ with positive culture; OR</li>
+					<li>Pleural PMN ≥500 cells/mm³ with negative culture.</li>
+				</ul>
+				<p style="margin: 6px 0;">
+					<strong>Important:</strong> Requires absence of pneumonia or
+					another contiguous pulmonary infection. SBE can occur without
+					concurrent SBP.
+				</p>
 
                 <div class="footnote">
                     <strong>Clinical reminder:</strong> These panels reflect
@@ -2475,7 +2548,14 @@
 
                 <h3>Ascites / SBP / SAAG</h3>
                 <ul class="tight">
-                    <li>Biggins SW, et al. Diagnosis, evaluation, and management of ascites, spontaneous bacterial peritonitis and hepatorenal syndrome: 2021 Practice Guidance by AASLD. <em>Hepatology</em> 2021;74:1014–1048.</li>
+				<li>
+					Biggins SW, et al.
+					<a href="https://journals.lww.com/hep/fulltext/10.1002/hep.31884~diagnosis-evaluation-and-management-of-ascites-spontaneous"
+					   target="_blank" rel="noopener noreferrer">
+						Diagnosis, evaluation, and management of ascites, spontaneous bacterial peritonitis and hepatorenal syndrome: 2021 Practice Guidance by AASLD.
+					</a>
+					<em>Hepatology</em> 2021;74:1014–1048.
+				</li>
                     <li>Runyon BA. Management of adult patients with ascites due to cirrhosis: update 2012. AASLD Practice Guideline. <em>Hepatology</em> 2013;57:1651–1653.</li>
                     <li>Runyon BA, Montano AA, Akriviadis EA, et al. The serum-ascites albumin gradient is superior to the exudate-transudate concept in the differential diagnosis of ascites. <em>Ann Intern Med</em> 1992;117:215–220.</li>
                     <li>Sort P, et al. Effect of intravenous albumin on renal impairment and mortality in patients with cirrhosis and spontaneous bacterial peritonitis. <em>N Engl J Med</em> 1999;341:403–409.</li>
@@ -2675,66 +2755,172 @@
         ['tr_comp', 'tr_echo', 'tr_shape', 'tr_margin'].forEach(id =>
             document.getElementById(id).addEventListener('change', calcTIRADS));
 
-        // ---------- TOGGLE BLOODY TAP ----------
-        document.getElementById('pmn_bloody').addEventListener('change', function () {
-            document.getElementById('bloody_inputs').style.display = this.checked ? 'block' : 'none';
-            calcPMN();
-        });
+		// ---------- PMN CALCULATOR: SBP / SBE ----------
 
-        // ---------- 1. PMN CALCULATION ----------
-        function calcPMN() {
-            const wbc = val('pmn_wbc');
-            const pmnPct = val('pmn_percent');
-            const isBloody = document.getElementById('pmn_bloody').checked;
-            const rbc = val('pmn_rbc');
+		function syncPMNMode() {
+			const fluidType = document.getElementById('pmn_fluid_type').value;
+			const isPleural = fluidType === 'pleural';
 
-            if (isNaN(wbc) || isNaN(pmnPct)) {
-                show('pmn_res', '', 'Enter valid WBC and Neutrophil % values.');
-                return;
-            }
-            if (pmnPct > 100) {
-                show('pmn_res', 'warn', 'Neutrophil % cannot exceed 100.');
-                return;
-            }
+			document.getElementById('pmn_ascites_section').style.display =
+				isPleural ? 'none' : 'block';
 
-            const uncorrected = (wbc * pmnPct) / 100;
-            let absolutePmn = uncorrected;
-            let note = '';
-            let correctionPending = false;
+			document.getElementById('pmn_pleural_section').style.display =
+				isPleural ? 'block' : 'none';
 
-            if (isBloody) {
-                if (isNaN(rbc)) {
-                    correctionPending = true;
-                    note = '<br><small><strong>Enter the ascitic RBC count to apply the Runyon correction.</strong></small>';
-                } else {
-                    const subtracted = rbc / 250;
-                    absolutePmn = Math.max(0, uncorrected - subtracted);
-                    note = `<br><small><strong>Runyon Correction:</strong> -${subtracted.toFixed(1)} PMNs for ${rbc.toLocaleString()} RBCs.<br>Uncorrected PMN: ${uncorrected.toFixed(1)} cells/mm³</small>`;
-                }
-            }
+			calcPMN();
+		}
 
-            const isSbp = absolutePmn >= 250 - 1e-9;
-            if (correctionPending && isSbp) {
-                show('pmn_res', 'warn', `
-                    <div class="result-title">Uncorrected PMN: ${Math.round(uncorrected * 10) / 10} cells/mm³</div>
-                    <div class="result-detail"><strong>No SBP verdict yet.</strong> Because the tap is bloody and the RBC count is missing, the Runyon correction cannot be applied. Enter ascitic RBC count to determine the corrected PMN. The uncorrected value is an upper bound.</div>
-                `);
-                return;
-            }
-            // display rounds down below the cutoff so the number never reads 250 for a negative result
-            const pmnVal = isSbp ? Math.round(absolutePmn * 10) / 10 : Math.floor(absolutePmn * 10 + 1e-9) / 10;
+		document.getElementById('pmn_fluid_type')
+			.addEventListener('change', syncPMNMode);
 
-            show('pmn_res', isSbp ? 'pos' : 'neg', `
-                <div class="result-title">Absolute PMN: ${pmnVal} cells/mm³</div>
-                <div><strong>Interpretation:</strong> ${isSbp ? 'POSITIVE for SBP (≥250/mm³)' : 'NEGATIVE for SBP (&lt;250/mm³)'}</div>
-                <div class="result-detail">
-                    ${isSbp
-                        ? '• Ascitic PMN ≥250/mm³ meets the diagnostic criterion for SBP. Start empiric antibiotics (cultures ideally inoculated into blood-culture bottles at the bedside).<br>• Consider IV albumin (1.5 g/kg day 1, 1 g/kg day 3), especially if Cr &gt;1 mg/dL, BUN &gt;30 mg/dL or total bilirubin &gt;4 mg/dL.'
-                        : '• SBP unlikely by cell count alone. Interpret with clinical picture and culture results.'}
-                </div>
-                ${note}
-            `);
-        }
+		document.getElementById('pmn_pleural_culture')
+			.addEventListener('change', calcPMN);
+
+		document.getElementById('pmn_bloody').addEventListener('change', function () {
+			document.getElementById('bloody_inputs').style.display =
+				this.checked ? 'block' : 'none';
+			calcPMN();
+		});
+
+		function calcPMN() {
+			const fluidType = document.getElementById('pmn_fluid_type').value;
+			const wbc = val('pmn_wbc');
+			const pmnPct = val('pmn_percent');
+
+			if (isNaN(wbc) || isNaN(pmnPct)) {
+				show('pmn_res', '', 'Enter valid total fluid WBC and neutrophil % values.');
+				return;
+			}
+
+			if (pmnPct > 100) {
+				show('pmn_res', 'warn', 'Neutrophil % cannot exceed 100.');
+				return;
+			}
+
+			const uncorrected = (wbc * pmnPct) / 100;
+
+			// ---------- ASCITIC FLUID: SBP ----------
+			if (fluidType === 'ascitic') {
+				const isBloody = document.getElementById('pmn_bloody').checked;
+				const rbc = val('pmn_rbc');
+
+				let absolutePmn = uncorrected;
+				let note = '';
+				let correctionPending = false;
+
+				if (isBloody) {
+					if (isNaN(rbc)) {
+						correctionPending = true;
+						note = '<br><small><strong>Enter the ascitic RBC count to apply the Runyon correction.</strong></small>';
+					} else {
+						const subtracted = rbc / 250;
+						absolutePmn = Math.max(0, uncorrected - subtracted);
+
+						note = `<br><small><strong>Runyon correction:</strong> -${subtracted.toFixed(1)} PMNs for ${rbc.toLocaleString()} RBCs.<br>Uncorrected PMN: ${uncorrected.toFixed(1)} cells/mm³</small>`;
+					}
+				}
+
+				const isSbp = absolutePmn >= 250 - 1e-9;
+
+				if (correctionPending && isSbp) {
+					show('pmn_res', 'warn', `
+						<div class="result-title">
+							Uncorrected PMN: ${Math.round(uncorrected * 10) / 10} cells/mm³
+						</div>
+						<div class="result-detail">
+							<strong>No final SBP interpretation yet.</strong>
+							Because the tap is bloody and the RBC count is missing,
+							the Runyon correction cannot be applied. Enter the ascitic
+							RBC count to determine the corrected PMN.
+						</div>
+					`);
+					return;
+				}
+
+				const pmnVal = isSbp
+					? Math.round(absolutePmn * 10) / 10
+					: Math.floor(absolutePmn * 10 + 1e-9) / 10;
+
+				show('pmn_res', isSbp ? 'pos' : 'neg', `
+					<div class="result-title">
+						Ascitic PMN: ${pmnVal} cells/mm³
+					</div>
+					<div><strong>Interpretation:</strong>
+						${isSbp
+							? 'Meets the PMN criterion for SBP (≥250/mm³)'
+							: 'Below the SBP PMN threshold (<250/mm³)'}
+					</div>
+					<div class="result-detail">
+						${isSbp
+							? 'Ascitic PMN ≥250/mm³ supports SBP, even when culture is negative. Do not wait for culture results before recognizing this threshold. Consider empiric antibiotics and IV albumin as clinically indicated.'
+							: 'SBP is less likely by cell count alone. Interpret with culture results and clinical findings.'}
+					</div>
+					${note}
+				`);
+				return;
+			}
+
+			// ---------- PLEURAL FLUID: SBE ----------
+			const culture = document.getElementById('pmn_pleural_culture').value;
+			const pmnVal = Math.round(uncorrected * 10) / 10;
+
+			let resultType = '';
+			let interpretation = '';
+			let detail = '';
+
+			if (culture === 'positive') {
+				const isSbe = pmnVal >= 250;
+
+				resultType = isSbe ? 'pos' : 'warn';
+				interpretation = isSbe
+					? 'Meets the diagnostic criteria for SBE'
+					: 'Does not meet the PMN threshold for SBE';
+
+				detail = isSbe
+					? 'Pleural PMN ≥250 cells/mm³ with positive culture supports spontaneous bacterial empyema.'
+					: 'With positive culture, the PMN threshold for SBE is ≥250 cells/mm³. Interpret a positive culture with a lower PMN count in clinical context.';
+
+			} else if (culture === 'negative') {
+				const isSbe = pmnVal >= 500;
+
+				resultType = isSbe ? 'pos' : 'neg';
+				interpretation = isSbe
+					? 'Meets the diagnostic criteria for culture-negative SBE'
+					: 'Below the culture-negative SBE PMN threshold';
+
+				detail = isSbe
+					? 'Pleural PMN ≥500 cells/mm³ with negative culture supports spontaneous bacterial empyema.'
+					: 'With negative culture, the PMN threshold for SBE is ≥500 cells/mm³.';
+
+			} else {
+				resultType = 'warn';
+				interpretation = 'Pleural culture pending';
+
+				if (pmnVal >= 500) {
+					detail = 'PMN ≥500 cells/mm³. This meets the neutrophil threshold used for culture-negative SBE, but final interpretation requires the culture result.';
+				} else if (pmnVal >= 250) {
+					detail = 'PMN ≥250 cells/mm³. This meets the PMN threshold if culture becomes positive; if culture is negative, the threshold is ≥500 cells/mm³.';
+				} else {
+					detail = 'PMN is below 250 cells/mm³. Does not meet the usual PMN threshold for SBE.';
+				}
+			}
+
+			show('pmn_res', resultType, `
+				<div class="result-title">
+					Pleural PMN: ${pmnVal} cells/mm³
+				</div>
+				<div><strong>Interpretation:</strong> ${interpretation}</div>
+				<div class="result-detail">
+					${detail}
+					<br><br>
+					<strong>Important:</strong> SBE criteria require no evidence of
+					pneumonia or another contiguous pulmonary infection.
+				</div>
+			`);
+		}
+
+		// Set the correct section visibility on initial page load.
+		syncPMNMode();
 
         // ---------- 2. SAAG CALCULATION ----------
         function calcSAAG() {
