@@ -751,60 +751,6 @@
 		        </div>
 		    </div>
 		</div>
-				
-				<!-- ASCITES / SBP CONTROLS -->
-				<div id="pmn_ascites_section">
-					<div class="section-label">Ascites – SBP</div>
-	
-					<label class="checkbox-container" for="pmn_bloody">
-						<input type="checkbox" id="pmn_bloody">
-						<span style="font-weight:600; font-size:0.9rem;">
-							Apply hemorrhagic / bloody tap correction
-						</span>
-					</label>
-	
-					<div id="bloody_inputs" class="bloody-section" style="display:none;">
-						<div class="form-group">
-							<label for="pmn_rbc">Ascitic RBC Count (cells/mm³):</label>
-							<input type="text" inputmode="decimal" autocomplete="off"
-								   class="num" id="pmn_rbc" placeholder="e.g. 50000">
-						</div>
-						<p style="font-size:0.75rem; color:#92400e; margin-top:6px;">
-							<em>Runyon correction: subtract 1 PMN for every 250 RBCs in fluid.</em>
-						</p>
-					</div>
-				</div>
-	
-				<!-- PLEURAL EFFUSION / SBE CONTROLS -->
-				<div id="pmn_pleural_section" style="display:none;">
-					<div class="section-label">Pleural Effusion – SBE</div>
-	
-					<div class="form-group">
-						<label for="pmn_pleural_culture">Pleural Fluid Culture:</label>
-						<select id="pmn_pleural_culture">
-							<option value="pending" selected>Pending / Not Available</option>
-							<option value="positive">Positive</option>
-							<option value="negative">Negative</option>
-						</select>
-					</div>
-					<div class="field-hint">
-						Culture result determines the PMN threshold used for SBE interpretation.
-					</div>
-				</div>
-	
-				<div id="pmn_res" class="result-box" aria-live="polite">
-					Enter total fluid WBC and neutrophil percentage to calculate PMN count.
-				</div>
-	
-				<div class="footnote">
-					<strong>SBP:</strong> Ascitic PMN ≥250 cells/mm³.
-					<br>
-					<strong>SBE:</strong> Pleural PMN ≥250 cells/mm³ with positive culture,
-					or ≥500 cells/mm³ with negative culture. Requires absence of pneumonia
-					or another contiguous pulmonary infection.
-				</div>
-			</div>
-		</div>
 
         <!-- 2. SAAG CALCULATOR -->
         <div id="saag" class="tab-content">
