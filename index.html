@@ -670,90 +670,141 @@
 
     <div class="container">
 
-	<!-- 1. PMN / SBP / SBE CALCULATOR -->
-	<div id="pmn" class="tab-content active">
-		<div class="card">
-			<h2>PMN &amp; SBP/SBE Calculator</h2>
-			<div class="card-subtitle">
-				Calculate absolute PMN count and interpret ascitic or pleural fluid results.
-			</div>
-
-			<div class="form-group">
-				<label for="pmn_fluid_type">Fluid type:</label>
-				<select id="pmn_fluid_type">
-					<option value="ascitic">Ascites – SBP</option>
-					<option value="pleural">Pleural Effusion – SBE</option>
-				</select>
-			</div>
-
-			<div class="section-label">Fluid Cell Count</div>
-
-			<div class="form-grid two-col">
-				<div class="form-group">
-					<label for="pmn_wbc">Total Fluid WBC (cells/mm³):</label>
-					<input type="text" inputmode="decimal" autocomplete="off"
-						   class="num" id="pmn_wbc" placeholder="e.g. 500">
-				</div>
-				<div class="form-group">
-					<label for="pmn_percent">Neutrophils / PMN (%):</label>
-					<input type="text" inputmode="decimal" autocomplete="off"
-						   class="num" id="pmn_percent" placeholder="e.g. 60">
-				</div>
-			</div>
-
-			<!-- ASCITES / SBP CONTROLS -->
-			<div id="pmn_ascites_section">
-				<div class="section-label">Ascites – SBP</div>
-
-				<label class="checkbox-container" for="pmn_bloody">
-					<input type="checkbox" id="pmn_bloody">
-					<span style="font-weight:600; font-size:0.9rem;">
-						Apply hemorrhagic / bloody tap correction
-					</span>
-				</label>
-
-				<div id="bloody_inputs" class="bloody-section" style="display:none;">
-					<div class="form-group">
-						<label for="pmn_rbc">Ascitic RBC Count (cells/mm³):</label>
-						<input type="text" inputmode="decimal" autocomplete="off"
-							   class="num" id="pmn_rbc" placeholder="e.g. 50000">
+		<!-- 1. PMN / SBP / SBE CALCULATOR -->
+		<div id="pmn" class="tab-content">
+		    <div class="card">
+		        <h2>PMN &amp; SBP/SBE Calculator</h2>
+		        <div class="card-subtitle">
+		            Calculate absolute polymorphonuclear cell count in ascitic
+		            or pleural fluid.
+		        </div>
+		
+		        <div class="form-group">
+		            <label for="pmn_fluid_type">Fluid type:</label>
+		            <select id="pmn_fluid_type">
+		                <option value="ascites">Ascites – SBP</option>
+		                <option value="pleural">Pleural Effusion – SBE</option>
+		            </select>
+		        </div>
+		
+		        <div class="form-grid two-col">
+		            <div class="form-group">
+		                <label for="pmn_wbc">Total Fluid WBC (cells/mm³):</label>
+		                <input type="text" inputmode="decimal" autocomplete="off"
+		                       class="num" id="pmn_wbc" placeholder="e.g. 500">
+		            </div>
+		            <div class="form-group">
+		                <label for="pmn_percent">Neutrophils / PMN (%):</label>
+		                <input type="text" inputmode="decimal" autocomplete="off"
+		                       class="num" id="pmn_percent" placeholder="e.g. 60">
+		            </div>
+		        </div>
+		
+		        <!-- ASCITIC FLUID OPTIONS -->
+		        <div id="pmn_ascites_section">
+		            <label class="checkbox-container" for="pmn_bloody">
+		                <input type="checkbox" id="pmn_bloody">
+		                <span style="font-weight:600; font-size:0.9rem;">
+		                    Hemorrhagic / Bloody Tap Correction Required?
+		                </span>
+		            </label>
+		
+		            <div id="bloody_inputs" class="bloody-section">
+		                <div class="form-group">
+		                    <label for="pmn_rbc">Ascitic RBC Count (cells/mm³):</label>
+		                    <input type="text" inputmode="decimal" autocomplete="off"
+		                           class="num" id="pmn_rbc" placeholder="e.g. 50000">
+		                </div>
+		                <p style="font-size:0.75rem; color:#92400e; margin-top:6px;">
+		                    <em>Runyon correction: subtract 1 PMN for every 250 RBCs
+		                    in the fluid.</em>
+		                </p>
+		            </div>
+		        </div>
+		
+		        <!-- PLEURAL FLUID OPTIONS -->
+		        <div id="pmn_pleural_section" style="display:none;">
+		            <div class="form-group">
+		                <label for="pmn_pleural_culture">Pleural Fluid Culture:</label>
+		                <select id="pmn_pleural_culture">
+		                    <option value="pending">Pending</option>
+		                    <option value="positive">Positive</option>
+		                    <option value="negative">Negative</option>
+		                </select>
+		            </div>
+		            <div class="footnote">
+		                Bloody-tap correction is not applied to pleural fluid.
+		                The culture-based SBE definition requires exclusion of
+		                pneumonia or another contiguous pulmonary infection.
+		            </div>
+					<div class="footnote">
+					    SBE can occur without concurrent SBP or clinically apparent ascites.
+					    When treated, repeat thoracentesis at approximately 48 hours to assess
+					    response. A PMN decrease of &lt;25% from baseline warrants broader
+					    antibiotic coverage and evaluation for another cause. Avoid chest
+					    tube placement in hepatic hydrothorax because of substantial morbidity.
 					</div>
-					<p style="font-size:0.75rem; color:#92400e; margin-top:6px;">
-						<em>Runyon correction: subtract 1 PMN for every 250 RBCs in fluid.</em>
-					</p>
+		        </div>
+		
+		        <div id="pmn_res" class="result-box" aria-live="polite">
+		            Enter WBC and Neutrophil % to compute PMN count.
+		        </div>
+		    </div>
+		</div>
+				
+				<!-- ASCITES / SBP CONTROLS -->
+				<div id="pmn_ascites_section">
+					<div class="section-label">Ascites – SBP</div>
+	
+					<label class="checkbox-container" for="pmn_bloody">
+						<input type="checkbox" id="pmn_bloody">
+						<span style="font-weight:600; font-size:0.9rem;">
+							Apply hemorrhagic / bloody tap correction
+						</span>
+					</label>
+	
+					<div id="bloody_inputs" class="bloody-section" style="display:none;">
+						<div class="form-group">
+							<label for="pmn_rbc">Ascitic RBC Count (cells/mm³):</label>
+							<input type="text" inputmode="decimal" autocomplete="off"
+								   class="num" id="pmn_rbc" placeholder="e.g. 50000">
+						</div>
+						<p style="font-size:0.75rem; color:#92400e; margin-top:6px;">
+							<em>Runyon correction: subtract 1 PMN for every 250 RBCs in fluid.</em>
+						</p>
+					</div>
 				</div>
-			</div>
-
-			<!-- PLEURAL EFFUSION / SBE CONTROLS -->
-			<div id="pmn_pleural_section" style="display:none;">
-				<div class="section-label">Pleural Effusion – SBE</div>
-
-				<div class="form-group">
-					<label for="pmn_pleural_culture">Pleural Fluid Culture:</label>
-					<select id="pmn_pleural_culture">
-						<option value="pending" selected>Pending / Not Available</option>
-						<option value="positive">Positive</option>
-						<option value="negative">Negative</option>
-					</select>
+	
+				<!-- PLEURAL EFFUSION / SBE CONTROLS -->
+				<div id="pmn_pleural_section" style="display:none;">
+					<div class="section-label">Pleural Effusion – SBE</div>
+	
+					<div class="form-group">
+						<label for="pmn_pleural_culture">Pleural Fluid Culture:</label>
+						<select id="pmn_pleural_culture">
+							<option value="pending" selected>Pending / Not Available</option>
+							<option value="positive">Positive</option>
+							<option value="negative">Negative</option>
+						</select>
+					</div>
+					<div class="field-hint">
+						Culture result determines the PMN threshold used for SBE interpretation.
+					</div>
 				</div>
-				<div class="field-hint">
-					Culture result determines the PMN threshold used for SBE interpretation.
+	
+				<div id="pmn_res" class="result-box" aria-live="polite">
+					Enter total fluid WBC and neutrophil percentage to calculate PMN count.
 				</div>
-			</div>
-
-			<div id="pmn_res" class="result-box" aria-live="polite">
-				Enter total fluid WBC and neutrophil percentage to calculate PMN count.
-			</div>
-
-			<div class="footnote">
-				<strong>SBP:</strong> Ascitic PMN ≥250 cells/mm³.
-				<br>
-				<strong>SBE:</strong> Pleural PMN ≥250 cells/mm³ with positive culture,
-				or ≥500 cells/mm³ with negative culture. Requires absence of pneumonia
-				or another contiguous pulmonary infection.
+	
+				<div class="footnote">
+					<strong>SBP:</strong> Ascitic PMN ≥250 cells/mm³.
+					<br>
+					<strong>SBE:</strong> Pleural PMN ≥250 cells/mm³ with positive culture,
+					or ≥500 cells/mm³ with negative culture. Requires absence of pneumonia
+					or another contiguous pulmonary infection.
+				</div>
 			</div>
 		</div>
-	</div>
 
         <!-- 2. SAAG CALCULATOR -->
         <div id="saag" class="tab-content">
@@ -1104,35 +1155,56 @@
     cholecystitis) can also produce an elevated PMN count and should be evaluated and treated as the underlying condition.
 				</p>
 
-				<div class="section-label">Pleural fluid – SBE / SBPL</div>
-				<p style="margin: 6px 0;">
-					Spontaneous bacterial empyema (SBE), also called spontaneous
-					bacterial pleuritis (SBPL), is infection of a hepatic hydrothorax.
-				</p>
-				<p style="margin: 6px 0;">
-				    <strong>Clinical threshold (AASLD 2021):</strong> A pleural fluid
-				    PMN count <strong>&gt;250 cells/mm³</strong> in a patient with
-				    suspected SBE warrants empiric IV antibiotics. Obtain pleural
-				    fluid culture, but do not delay treatment while awaiting results.
-				</p>
-				<p style="margin: 6px 0;">
-					<strong>Research definition (Xiol 1996):</strong> requires exclusion of
-					pneumonia or another contiguous pulmonary infection, plus:
-				</p>
-				<ul class="tight">
-					<li><strong>Positive pleural fluid culture:</strong> PMN &gt;250 cells/mm³.</li>
-					<li><strong>Negative pleural fluid culture:</strong> PMN &gt;500 cells/mm³.</li>
-				</ul>
-				<p style="margin: 6px 0;">
-					SBE can occur without concurrent SBP and may occur even in the absence
-					of clinically apparent ascites.
-				</p>
-				<ul class="tight">
-					<li><strong>When to tap:</strong> perform a diagnostic thoracentesis for suspected infection when there is no ascites, or when paracentesis has ruled out SBP but infection is still suspected.</li>
-					<li><strong>Response check:</strong> repeat thoracentesis at about 48 hours. A PMN decrease of &lt;25% from baseline warrants broader antibiotic coverage and evaluation for another cause.</li>
-					<li><strong>No chest tube:</strong> chest tubes in hepatic hydrothorax carry substantial morbidity.</li>
-				</ul>
-
+			<div class="section-label">Pleural fluid – SBE / SBPL</div>
+			
+			<p style="margin: 6px 0;">
+			    Spontaneous bacterial empyema (SBE), also called spontaneous
+			    bacterial pleuritis (SBPL), is infection of a hepatic hydrothorax.
+			    Exclude pneumonia or another contiguous pulmonary infection.
+			</p>
+			
+			<p style="margin: 6px 0;">
+			    <strong>Clinical treatment threshold (AASLD 2021):</strong>
+			    In a patient with suspected SBE, a pleural fluid PMN count
+			    <strong>&gt;250 cells/mm³</strong> warrants empiric IV antibiotics.
+			    Obtain pleural fluid cultures first, but do not delay treatment
+			    while awaiting results. This is a treatment threshold, not by
+			    itself the complete culture-based research definition.
+			</p>
+			
+			<p style="margin: 6px 0;">
+			    <strong>Classic research definition (Xiol 1996):</strong>
+			    After excluding pneumonia or another contiguous pulmonary infection:
+			</p>
+			
+			<ul class="tight">
+			    <li><strong>Positive pleural fluid culture:</strong> PMN &gt;250 cells/mm³.</li>
+			    <li><strong>Negative pleural fluid culture:</strong> PMN &gt;500 cells/mm³.</li>
+			</ul>
+			
+			<p style="margin: 6px 0;">
+			    SBE can occur without concurrent SBP and may occur even in the
+			    absence of clinically apparent ascites.
+			</p>
+			
+			<ul class="tight">
+			    <li>
+			        <strong>When to tap:</strong> Perform diagnostic thoracentesis
+			        when infection is suspected, including when there is no ascites
+			        or when paracentesis has ruled out SBP but infection remains
+			        suspected.
+			    </li>
+			    <li>
+			        <strong>Response check:</strong> Repeat thoracentesis at about
+			        48 hours to assess response. A PMN decrease of &lt;25% from
+			        baseline warrants broader antibiotic coverage and evaluation
+			        for another cause.
+			    </li>
+			    <li>
+			        <strong>No chest tube:</strong> Chest tubes in hepatic
+			        hydrothorax carry substantial morbidity.
+			    </li>
+			</ul>
                 <div class="footnote">
                     <strong>Sources:</strong> Ascitic fluid testing, SBP criteria, the SBE treatment threshold, and hepatic
                     hydrothorax content follow Biggins SW, et al. AASLD 2021 Practice Guidance.
@@ -2793,170 +2865,191 @@
         ['tr_comp', 'tr_echo', 'tr_shape', 'tr_margin'].forEach(id =>
             document.getElementById(id).addEventListener('change', calcTIRADS));
 
-		// ---------- PMN CALCULATOR: SBP / SBE ----------
-
+		// ---------- PMN FLUID TYPE / MODE ----------
 		function syncPMNMode() {
-			const fluidType = document.getElementById('pmn_fluid_type').value;
-			const isPleural = fluidType === 'pleural';
-
-			document.getElementById('pmn_ascites_section').style.display =
-				isPleural ? 'none' : 'block';
-
-			document.getElementById('pmn_pleural_section').style.display =
-				isPleural ? 'block' : 'none';
-
-			calcPMN();
+		    const fluidType = document.getElementById('pmn_fluid_type').value;
+		    const isAscites = fluidType === 'ascites';
+		
+		    document.getElementById('pmn_ascites_section').style.display =
+		        isAscites ? 'block' : 'none';
+		
+		    document.getElementById('pmn_pleural_section').style.display =
+		        isAscites ? 'none' : 'block';
+		
+		    calcPMN();
 		}
-
-		document.getElementById('pmn_fluid_type')
-			.addEventListener('change', syncPMNMode);
-
-		document.getElementById('pmn_pleural_culture')
-			.addEventListener('change', calcPMN);
-
+		
+		document.getElementById('pmn_fluid_type').addEventListener(
+		    'change', syncPMNMode
+		);
+		
+		document.getElementById('pmn_pleural_culture').addEventListener(
+		    'change', calcPMN
+		);
+		
+		// ---------- TOGGLE BLOODY TAP ----------
 		document.getElementById('pmn_bloody').addEventListener('change', function () {
-			document.getElementById('bloody_inputs').style.display =
-				this.checked ? 'block' : 'none';
-			calcPMN();
+		    document.getElementById('bloody_inputs').style.display =
+		        this.checked ? 'block' : 'none';
+		
+		    calcPMN();
 		});
-
+		
+		// ---------- PMN CALCULATION ----------
 		function calcPMN() {
-			const fluidType = document.getElementById('pmn_fluid_type').value;
-			const wbc = val('pmn_wbc');
-			const pmnPct = val('pmn_percent');
-
-			if (isNaN(wbc) || isNaN(pmnPct)) {
-				show('pmn_res', '', 'Enter valid total fluid WBC and neutrophil % values.');
-				return;
-			}
-
-			if (pmnPct > 100) {
-				show('pmn_res', 'warn', 'Neutrophil % cannot exceed 100.');
-				return;
-			}
-
-			const uncorrected = (wbc * pmnPct) / 100;
-
-			// ---------- ASCITIC FLUID: SBP ----------
-			if (fluidType === 'ascitic') {
-				const isBloody = document.getElementById('pmn_bloody').checked;
-				const rbc = val('pmn_rbc');
-
-				let absolutePmn = uncorrected;
-				let note = '';
-				let correctionPending = false;
-
-				if (isBloody) {
-					if (isNaN(rbc)) {
-						correctionPending = true;
-						note = '<br><small><strong>Enter the ascitic RBC count to apply the Runyon correction.</strong></small>';
-					} else {
-						const subtracted = rbc / 250;
-						absolutePmn = Math.max(0, uncorrected - subtracted);
-
-						note = `<br><small><strong>Runyon correction:</strong> -${subtracted.toFixed(1)} PMNs for ${rbc.toLocaleString()} RBCs.<br>Uncorrected PMN: ${uncorrected.toFixed(1)} cells/mm³</small>`;
-					}
-				}
-
-				const isSbp = absolutePmn >= 250 - 1e-9;
-
-				if (correctionPending && isSbp) {
-					show('pmn_res', 'warn', `
-						<div class="result-title">
-							Uncorrected PMN: ${Math.round(uncorrected * 10) / 10} cells/mm³
-						</div>
-						<div class="result-detail">
-							<strong>No final SBP interpretation yet.</strong>
-							Because the tap is bloody and the RBC count is missing,
-							the Runyon correction cannot be applied. Enter the ascitic
-							RBC count to determine the corrected PMN.
-						</div>
-					`);
-					return;
-				}
-
-				const pmnVal = isSbp
-					? Math.round(absolutePmn * 10) / 10
-					: Math.floor(absolutePmn * 10 + 1e-9) / 10;
-
-				show('pmn_res', isSbp ? 'pos' : 'neg', `
-					<div class="result-title">
-						Ascitic PMN: ${pmnVal} cells/mm³
-					</div>
-					<div><strong>Interpretation:</strong>
-						${isSbp
-							? 'Meets the PMN criterion for SBP (≥250/mm³)'
-							: 'Below the SBP PMN threshold (<250/mm³)'}
-					</div>
-					<div class="result-detail">
-						${isSbp
-							? 'Ascitic PMN ≥250/mm³ supports SBP, even when culture is negative. Do not wait for culture results before recognizing this threshold. Consider empiric antibiotics and IV albumin as clinically indicated.'
-							: 'SBP is less likely by cell count alone. Interpret with culture results and clinical findings.'}
-					</div>
-					${note}
-				`);
-				return;
-			}
-
-			// ---------- PLEURAL FLUID: SBE ----------
-			const culture = document.getElementById('pmn_pleural_culture').value;
-			const pmnVal = Math.round(uncorrected * 10) / 10;
-
-			let resultType = '';
-			let interpretation = '';
-			let detail = '';
-
-			if (culture === 'positive') {
-				const isSbe = pmnVal >= 250;
-
-				resultType = isSbe ? 'pos' : 'warn';
-				interpretation = isSbe
-					? 'Meets the diagnostic criteria for SBE'
-					: 'Does not meet the PMN threshold for SBE';
-
-				detail = isSbe
-					? 'Pleural PMN ≥250 cells/mm³ with positive culture supports spontaneous bacterial empyema.'
-					: 'With positive culture, the PMN threshold for SBE is ≥250 cells/mm³. Interpret a positive culture with a lower PMN count in clinical context.';
-
-			} else if (culture === 'negative') {
-				const isSbe = pmnVal >= 500;
-
-				resultType = isSbe ? 'pos' : 'neg';
-				interpretation = isSbe
-					? 'Meets the diagnostic criteria for culture-negative SBE'
-					: 'Below the culture-negative SBE PMN threshold';
-
-				detail = isSbe
-					? 'Pleural PMN ≥500 cells/mm³ with negative culture supports spontaneous bacterial empyema.'
-					: 'With negative culture, the PMN threshold for SBE is ≥500 cells/mm³.';
-
-			} else {
-				resultType = 'warn';
-				interpretation = 'Pleural culture pending';
-
-				if (pmnVal >= 500) {
-					detail = 'PMN ≥500 cells/mm³. This meets the neutrophil threshold used for culture-negative SBE, but final interpretation requires the culture result.';
-				} else if (pmnVal >= 250) {
-					detail = 'PMN ≥250 cells/mm³. This meets the PMN threshold if culture becomes positive; if culture is negative, the threshold is ≥500 cells/mm³.';
-				} else {
-					detail = 'PMN is below 250 cells/mm³. Does not meet the usual PMN threshold for SBE.';
-				}
-			}
-
-			show('pmn_res', resultType, `
-				<div class="result-title">
-					Pleural PMN: ${pmnVal} cells/mm³
-				</div>
-				<div><strong>Interpretation:</strong> ${interpretation}</div>
-				<div class="result-detail">
-					${detail}
-					<br><br>
-					<strong>Important:</strong> SBE criteria require no evidence of
-					pneumonia or another contiguous pulmonary infection.
-				</div>
-			`);
+		    const wbc = val('pmn_wbc');
+		    const pmnPct = val('pmn_percent');
+		    const fluidType = document.getElementById('pmn_fluid_type').value;
+		    const isAscites = fluidType === 'ascites';
+		
+		    if (isNaN(wbc) || isNaN(pmnPct)) {
+		        show('pmn_res', '', 'Enter valid WBC and Neutrophil % values.');
+		        return;
+		    }
+		
+		    if (pmnPct > 100) {
+		        show('pmn_res', 'warn', 'Neutrophil % cannot exceed 100.');
+		        return;
+		    }
+		
+		    const uncorrected = (wbc * pmnPct) / 100;
+		    let absolutePmn = uncorrected;
+		    let note = '';
+		
+		    // ---------- ASCITIC FLUID: RUNYON CORRECTION ----------
+		    if (isAscites) {
+		        const isBloody = document.getElementById('pmn_bloody').checked;
+		        const rbc = val('pmn_rbc');
+		
+		        if (isBloody) {
+		            if (isNaN(rbc)) {
+		                show('pmn_res', 'warn', `
+		                    <div class="result-title">
+		                        Uncorrected PMN: ${uncorrected.toFixed(1)} cells/mm³
+		                    </div>
+		                    <div class="result-detail">
+		                        Enter the ascitic RBC count to apply the Runyon
+		                        correction before interpreting the PMN count.
+		                    </div>
+		                `);
+		                return;
+		            }
+		
+		            const subtracted = rbc / 250;
+		            absolutePmn = Math.max(0, uncorrected - subtracted);
+		
+		            note = `
+		                <br><small>
+		                    <strong>Runyon correction:</strong>
+		                    -${subtracted.toFixed(1)} PMNs for
+		                    ${rbc.toLocaleString()} RBCs.
+		                    <br>Uncorrected PMN:
+		                    ${uncorrected.toFixed(1)} cells/mm³
+		                </small>
+		            `;
+		        }
+		
+		        const pmnVal = Math.round(absolutePmn * 10) / 10;
+		        const meetsThreshold = absolutePmn > 250;
+		
+		        show('pmn_res', meetsThreshold ? 'pos' : 'neg', `
+		            <div class="result-title">
+		                Corrected PMN: ${pmnVal} cells/mm³
+		            </div>
+		            <div class="result-detail">
+		                <strong>Interpretation:</strong>
+		                ${meetsThreshold
+		                    ? 'PMN >250 cells/mm³ supports SBP. Obtain cultures and start empiric IV antibiotics without waiting for culture results.'
+		                    : 'PMN does not exceed the >250 cells/mm³ threshold for SBP. This does not exclude infection when clinical suspicion remains.'}
+		            </div>
+		            ${note}
+		        `);
+		
+		        return;
+		    }
+		
+		    // ---------- PLEURAL FLUID: SBE ----------
+		    const culture = document.getElementById('pmn_pleural_culture').value;
+		    const pmnVal = Math.round(absolutePmn * 10) / 10;
+		
+		    let resultClass = 'neg';
+		    let interpretation = '';
+		
+		    if (culture === 'pending') {
+		        if (absolutePmn > 250) {
+		            resultClass = 'pos';
+		            interpretation = `
+		                <strong>Clinical treatment threshold exceeded.</strong>
+		                In a patient with suspected SBE, pleural PMN >250 cells/mm³
+		                warrants empiric IV antibiotics. Obtain pleural fluid cultures
+		                and do not wait for results before starting treatment.
+		                Final culture-based classification is pending.
+		            `;
+		        } else {
+		            interpretation = `
+		                PMN does not exceed the >250 cells/mm³ clinical treatment
+		                threshold. If SBE remains clinically suspected, interpret
+		                the result in context and await culture results.
+		            `;
+		        }
+		    }
+		
+		    if (culture === 'positive') {
+		        if (absolutePmn > 250) {
+		            resultClass = 'pos';
+		            interpretation = `
+		                <strong>Meets the classic culture-based SBE definition:</strong>
+		                positive pleural fluid culture with PMN >250 cells/mm³,
+		                provided pneumonia or another contiguous pulmonary infection
+		                is excluded.
+		            `;
+		        } else {
+		            resultClass = 'warn';
+		            interpretation = `
+		                Positive pleural fluid culture, but PMN does not exceed
+		                the >250 cells/mm³ threshold in the classic SBE definition.
+		                Interpret clinically and evaluate for other causes of
+		                positive pleural culture.
+		            `;
+		        }
+		    }
+		
+		    if (culture === 'negative') {
+		        if (absolutePmn > 500) {
+		            resultClass = 'pos';
+		            interpretation = `
+		                <strong>Meets the classic culture-based SBE definition:</strong>
+		                negative pleural fluid culture with PMN >500 cells/mm³,
+		                provided pneumonia or another contiguous pulmonary infection
+		                is excluded.
+		            `;
+		        } else {
+		            resultClass = 'neg';
+		            interpretation = `
+		                Does not meet the classic culture-negative SBE threshold
+		                of >500 cells/mm³. This does not independently exclude
+		                infection when clinical suspicion remains.
+		            `;
+		        }
+		    }
+		
+		    show('pmn_res', resultClass, `
+		        <div class="result-title">
+		            Pleural PMN: ${pmnVal} cells/mm³
+		        </div>
+		        <div class="result-detail">
+		            <strong>Interpretation:</strong> ${interpretation}
+		        </div>
+		        <div class="result-detail">
+		            <small>
+		                Exclude pneumonia or another contiguous pulmonary infection
+		                when diagnosing SBE. Do not apply the ascitic bloody-tap
+		                correction to pleural fluid.
+		            </small>
+		        </div>
+		    `);
 		}
-
+		
 		// Set the correct section visibility on initial page load.
 		syncPMNMode();
 
