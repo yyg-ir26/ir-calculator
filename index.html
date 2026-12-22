@@ -580,8 +580,14 @@
             -webkit-appearance: none;
             appearance: none;
         }
-        .btn-primary:active { background: var(--primary-dark); }
-        body.modal-open, body.sheet-open { overflow: hidden; }
+		.btn-primary:active { background: var(--primary-dark); }
+		#ipss_clear.btn-primary:hover,
+		#ipss_clear.btn-primary:focus-visible {
+		    background: #f0fdfa !important;
+		    border-color: var(--secondary-accent) !important;
+		    color: var(--secondary-accent) !important;
+	    }
+	    body.modal-open, body.sheet-open { overflow: hidden; }
     </style>
 </head>
 <body>
@@ -2524,7 +2530,7 @@
                   .anat-nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
                   .anat-btn{padding:7px 13px;font-size:.82rem;font-weight:600;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer}
                   .anat-btn.active-anat{border-color:var(--primary);background:var(--primary);color:#fff}
-                  .anat-btn:hover:not(.active-anat){border-color:var(--secondary-accent}
+                  .anat-btn:hover:not(.active-anat){border-color:var(--secondary-accent)}
                   .anat-panel{display:none}.anat-panel.active-anat-panel{display:block}
                   .anat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px;margin:12px 0}
                   .anat-image-card{border:1px solid var(--border);border-radius:9px;padding:10px;background:var(--bg);min-width:0}
