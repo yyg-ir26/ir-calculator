@@ -16,10 +16,11 @@
     <title>IR Clinical Calculator Suite</title>
     <style>
 		:root {
-			--primary: #0284c7;        /* buttons, borders, active pills */
-			--primary-accent: #0ea5e9; /* optional subtle glow/focus echo from icon */
-			--primary-dark: #0369a1;   /* WCAG-friendly text & badges on white */
-			--secondary: #071320;      /* matches icon outer navy edge */
+			--primary: #0284c7;          /* buttons, borders, active pills */
+		    --primary-accent: #0ea5e9;   /* subtle glow/focus echo from icon */
+		    --primary-dark: #0369a1;     /* WCAG-friendly text & badges on white */
+		    --secondary: #071320;        /* matches icon outer navy edge */
+		    --secondary-accent: #0d9488; /* secondary borders, callout rails, hover cues */
 			--bg: #f8fafc;
 			--card-bg: #ffffff;
 			--border: #e2e8f0;
@@ -173,7 +174,7 @@
             text-overflow: ellipsis;
         }
 
-        input.num:focus, select:focus, .resource-url:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(2,132,199,0.15); }
+        input.num:focus, select:focus, .resource-url:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(14,165,233,0.28); }
 
         /* Locally configurable institutional resource links */
         .resource-link-card {
@@ -454,7 +455,7 @@
         .tool-btn .chev { font-size: 1.1rem; flex-shrink: 0; }
         .tool-btn:active { background: #f0f9ff; }
         .tool-btn:focus-visible, .sheet-item:focus-visible, .sheet-close:focus-visible {
-            outline: 3px solid var(--primary);
+            outline: 3px solid var(--primary-accent);
             outline-offset: -3px;
         }
 
@@ -2523,6 +2524,7 @@
                   .anat-nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
                   .anat-btn{padding:7px 13px;font-size:.82rem;font-weight:600;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text);cursor:pointer}
                   .anat-btn.active-anat{border-color:var(--primary);background:var(--primary);color:#fff}
+                  .anat-btn:hover:not(.active-anat){border-color:var(--secondary-accent}
                   .anat-panel{display:none}.anat-panel.active-anat-panel{display:block}
                   .anat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px;margin:12px 0}
                   .anat-image-card{border:1px solid var(--border);border-radius:9px;padding:10px;background:var(--bg);min-width:0}
@@ -2531,7 +2533,7 @@
                   .anat-image-frame{min-height:110px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px dashed var(--border);border-radius:6px;padding:6px;position:relative}
                   .anat-image-frame img{display:block;max-width:100%;width:auto;height:auto;max-height:460px;object-fit:contain;cursor:zoom-in}
                   .anat-image-placeholder{font-size:.78rem;color:#64748b;text-align:center;padding:22px 8px}
-                  .anat-note{font-size:.82rem;line-height:1.5;background:var(--bg);border-left:3px solid var(--primary);padding:9px 11px;margin:10px 0;border-radius:4px}
+                  .anat-note{font-size:.82rem;line-height:1.5;background:var(--bg);border-left:3px solid var(--secondary-accent);padding:9px 11px;margin:10px 0;border-radius:4px}
                   .anat-lightbox{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:18px}
                   .anat-lightbox.open{display:flex}.anat-lightbox img{max-width:96vw;max-height:90vh;object-fit:contain;background:#fff;border-radius:4px}
                   .anat-lightbox button{position:absolute;top:12px;right:16px;background:#fff;color:#111;border:0;border-radius:20px;padding:8px 13px;font-size:1rem;cursor:pointer}
