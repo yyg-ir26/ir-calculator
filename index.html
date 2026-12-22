@@ -3,34 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#071320">
     <meta name="format-detection" content="telephone=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="IR Suite">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="application-name" content="IR Suite">
-    <link rel="manifest" href="manifest.webmanifest">
-    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest?v=20261221">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=20261221">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=20261221">
     <title>IR Clinical Calculator Suite</title>
     <style>
-        :root {
-            --primary: #0284c7;
-            --primary-dark: #0369a1;
-            --secondary: #0f172a;
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --border: #e2e8f0;
-            --text: #1e293b;
-            --text-muted: #64748b;
-            --danger: #dc2626;
-            --danger-bg: #fef2f2;
-            --success: #16a34a;
-            --success-bg: #f0fdf4;
-            --warning: #d97706;
-            --warning-bg: #fffbeb;
-        }
+		:root {
+			--primary: #0284c7;        /* buttons, borders, active pills */
+			--primary-accent: #0ea5e9; /* optional subtle glow/focus echo from icon */
+			--primary-dark: #0369a1;   /* WCAG-friendly text & badges on white */
+			--secondary: #071320;      /* matches icon outer navy edge */
+			--bg: #f8fafc;
+			--card-bg: #ffffff;
+			--border: #e2e8f0;
+			--text: #1e293b;
+			--text-muted: #64748b;
+			--danger: #dc2626;
+			--danger-bg: #fef2f2;
+			--success: #16a34a;
+			--success-bg: #f0fdf4;
+			--warning: #d97706;
+			--warning-bg: #fffbeb;
+		}
 
         * {
             box-sizing: border-box;
@@ -2345,7 +2346,7 @@
         <div id="about" class="tab-content">
             <div class="card">
                 <h2>Disclaimer &amp; About</h2>
-                <div class="card-subtitle">IR Decision Support Suite, version 1.6 (November 2026)</div>
+                <div class="card-subtitle">IR Decision Support Suite, version 20261221 (November 2026)</div>
                 <div class="section-label" style="margin-top:0;">Medical disclaimer</div>
                 <ul class="tight">
                     <li><strong>This is an independent reference tool. It is not an official, institution-approved, employer-approved or clinically validated application</strong>, and it is not endorsed by any hospital, employer or professional society. It has not undergone formal clinical validation or institutional review.</li>
@@ -4452,12 +4453,19 @@
             document.getElementById('tool_sheet').addEventListener('click', function (e) {
                 if (e.target === this) { closeSheet(); document.getElementById('tool_btn').focus(); }
             });
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && document.getElementById('tool_sheet').classList.contains('open')) {
-                    closeSheet();
-                    document.getElementById('tool_btn').focus();
-                }
-            });
+			document.addEventListener('keydown', function (e) {
+				if (e.key !== 'Escape') return;
+				const lightbox = document.getElementById('anat_lightbox');
+				if (lightbox && lightbox.classList.contains('open')) {
+					closeAnatLightbox();
+					return;
+				}
+				const sheet = document.getElementById('tool_sheet');
+				if (sheet && sheet.classList.contains('open')) {
+					closeSheet();
+					document.getElementById('tool_btn').focus();
+				}
+			});
         })();
 
         (function initTool() {
@@ -4509,20 +4517,17 @@
         }
 
         // ---------- ANATOMY SUB-TABS ----------
-        function showAnatPanel(panelId, btn) {
-            document.querySelectorAll('.anat-panel').forEach(function (p) { p.style.display = 'none'; });
-            var target = document.getElementById(panelId);
-            if (target) target.style.display = 'block';
-            document.querySelectorAll('.anat-btn').forEach(function (b) {
-                b.style.background = 'var(--bg)';
-                b.style.color = 'var(--text)';
-                b.style.borderColor = 'var(--border)';
-            });
-            if (btn) {
-                btn.style.background = 'var(--primary)';
-                btn.style.color = '#ffffff';
-                btn.style.borderColor = 'var(--primary)';
-            }
+		function showAnatPanel(panelId, btn) {
+			document.querySelectorAll('.anat-panel').forEach(function (p) {
+				p.classList.remove('active-anat-panel');
+			});
+			var target = document.getElementById(panelId);
+			if (target) target.classList.add('active-anat-panel');
+
+			document.querySelectorAll('.anat-btn').forEach(function (b) {
+				b.classList.remove('active-anat');
+			});
+			if (btn) btn.classList.add('active-anat');
         }
 
     </script>

@@ -1,7 +1,4 @@
-/* IR Decision Support Suite: offline service worker.
-   To publish an update: change CACHE_VERSION, then re-upload the files.
-   Users receive the new version the next time they open the app online. */
-const CACHE_VERSION = 'ir-suite-v28';
+const CACHE_VERSION = 'ir-suite-v20261221';
 const APP_SHELL = [
   './',
   'index.html',
@@ -46,22 +43,38 @@ self.addEventListener('activate', event => {
   );
 });
 
-// Stale-while-revalidate for same-origin GET requests; works fully offline after first load.
 self.addEventListener('fetch', event => {
   const req = event.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== self.location.origin) return;
+
+  const isHtmlOrManifest = req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('.webmanifest');
+
+  if (isHtmlOrManifest) {
+    event.respondWith(
+      caches.open(CACHE_VERSION).then(async cache => {
+        try {
+          const res = await fetch(req);
+          if (res && res.status === 200) cache.put(req, res.clone());
+          return res;
+        } catch {
+          return (await cache.match(req, { ignoreSearch: true }))
+            || (await cache.match('./'))
+            || (await cache.match('index.html'));
+        }
+      })
+    );
+    return;
+  }
 
   event.respondWith(
-    caches.open(CACHE_VERSION).then(cache =>
-      cache.match(req, { ignoreSearch: true }).then(cached => {
-        const network = fetch(req)
-          .then(res => {
-            if (res && res.status === 200) cache.put(req, res.clone());
-            return res;
-          })
-          .catch(() => cached || (req.mode === 'navigate' ? cache.match('index.html') : undefined));
-        return cached || network;
-      })
-    )
+    caches.open(CACHE_VERSION).then(async cache => {
+      const cached = await cache.match(req, { ignoreSearch: true });
+      const network = fetch(req).then(res => {
+        if (res && res.status === 200) cache.put(req, res.clone());
+        return res;
+      }).catch(() => cached);
+      return cached || network;
+    })
   );
 });
